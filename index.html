@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Programmi Taranto Centro</title>
-<meta name="app" content="b8b3afe69e11">
+<meta name="app" content="960380c68681">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
@@ -371,7 +371,8 @@ button.cv1.on{background:var(--k);color:#fff;box-shadow:0 5px 14px color-mix(in 
 .cvv:after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.4px;background:linear-gradient(138deg,light-dark(#fff,rgba(255,255,255,.6)) 0,light-dark(#fff,rgba(255,255,255,.4)) 20%,light-dark(rgba(255,255,255,.25),rgba(255,255,255,.08)) 40%,light-dark(rgba(255,255,255,.25),rgba(255,255,255,.08)) 60%,light-dark(#fff,rgba(255,255,255,.34)) 80%,light-dark(#fff,rgba(255,255,255,.5)) 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 .cvg.on{background:var(--tl)}button.cv1.on{color:var(--pc);background:color-mix(in oklab,var(--k) 22%,light-dark(#fff,#1B1B1E))}.cvg.cvse{width:98px;padding-left:0;padding-right:0}
 
-.cvs .cvg.on{touch-action:pan-y;cursor:grab}
+/* le date non scorrono col dito: si muove solo il vetro */
+.cvs,.cvs *{touch-action:pan-y}.cvs{overflow-x:hidden}.cvs .cvg.on{cursor:grab}
 
 /* ---------- account ---------- */
 .qrs{display:flex;align-items:center;justify-content:space-between;margin:-2px 0 13px}.ov0{font-size:calc(14px*var(--z));font-weight:650;letter-spacing:.6px;color:var(--pc);padding-left:5px}
@@ -1785,7 +1786,7 @@ function carte() {
     for (const [d, e] of CI) if (e.classList.contains('on') !== (d === CG)) { e.classList.toggle('on', d === CG); e.setAttribute('aria-pressed', d === CG) } for (const e of gn.querySelectorAll('button')) if (e.classList.contains('on') !== (e.dataset.k === CG)) e.classList.toggle('on', e.dataset.k === CG);
     const A = [], S = liscio && !FERMO() ? (R.sta(1), R.va(0, 0)) : null; for (const [l, c] of L) { if (l !== ls && (mP.va || F)) { l.va = null; continue } if (!c) { l.style.opacity = 0; continue } const q = sito(c), c0 = +l.style.opacity > 0, dx = (l.x ?? q.x) - q.x, dy = (l.y ?? q.y) - q.y, D = Math.hypot(dx, dy); mettiL(l, q); if (!S) continue; if (!c0) { A.push([l, S.map(t => ({ opacity: lim(1 - t), transform: T(q.x, q.y, 1 + .16 * t) }))]); l.va = null; continue } if (D < 1) { l.va = null; continue } l.va = { x: q.x, y: q.y, dx, dy }; const kx = Math.abs(dx) / D, ky = Math.abs(dy) / D;
       A.push([l, S.map((t, i) => { const u = Math.min(1, Math.abs((S[i + 1] ?? t) - t) * D / 26), g = 1 + .1 * u; return { transform: TX(q.x + dx * t, q.y + dy * t, g + .3 * u * kx - .1 * u * ky, g + .3 * u * ky - .1 * u * kx) } })]) } if (A.length) mL.parte(A); for (const n in LAT) posaL(LAT[n]);
-    const c = CI.get(CG), x = c.offsetLeft - (st.clientWidth - c.offsetWidth) / 2; liscio && !CA && !FERMO() ? st.scrollTo({ left: x, behavior: 'smooth' }) : st.scrollLeft = x; titolo2();
+    const c = CI.get(CG), vw = st.clientWidth, a = c.offsetLeft, b = a + c.offsetWidth, mg = Math.min(c.offsetWidth + 24, (vw - c.offsetWidth) / 2), sl = st.scrollLeft; if (!liscio || CA) st.scrollLeft = a - (vw - c.offsetWidth) / 2; else { const x = a - mg < sl ? a - mg : b + mg > sl + vw ? b + mg - vw : sl; if (Math.abs(x - sl) > 1) FERMO() ? st.scrollLeft = x : st.scrollTo({ left: x, behavior: 'smooth' }) } titolo2();
   }
 
   /* ---- scelta di una carta ---- */
@@ -1810,18 +1811,19 @@ function carte() {
   let z = null; const vicina = x => { let a = 0, b = LS.length - 1; while (a < b) { const m = a + b >> 1; LS[m] + LS[m + 1] < 2 * x ? a = m + 1 : b = m } return a }; let LS = [];
   const accende = j => { if (j === z.j) return; CI.get(GI[z.j]).classList.remove('on'); CI.get(GI[j]).classList.add('on'); z.j = j; navigator.vibrate?.(3); const h = Z.tit1(GI[j]); if (tit.h !== h) tit.firstElementChild.innerHTML = tit.h = h };
   function passoL(t) {
-    if (!z?.ok) return; const dt = Math.min(34, t - (z.t0 || t)); z.t0 = t; const vw = st.clientWidth, me = z.w / 2 + 6, dito = z.px - z.sx + z.dx, x = Math.max(me, Math.min(vw - me, dito)), oltre = dito - x, mx = st.scrollWidth - vw;
-    z.out = !!oltre; if (oltre && dt) { const v = Math.sign(oltre) * (90 + Math.min(1, Math.abs(oltre) / 44) * 760), n = Math.max(0, Math.min(mx, z.sl + v * dt / 1000)); if (n !== z.sl) { z.sl = n; st.scrollLeft = n } }
-    const a = LS[0], b = LS.at(-1), c = x + z.sl, y = c < a ? a - Math.min(16, (a - c) * .3) : c > b ? b + Math.min(16, (c - b) * .3) : c, u = dt ? (y - z.c) / dt : 0; z.u = z.u * .7 + u * .3; z.c = y; z.su += (1 - z.su) * Math.min(1, dt / 70); accende(vicina(y));
+    if (!z?.ok) return; const dt = Math.min(34, t - (z.t0 || t)); z.t0 = t; const vw = st.clientWidth, me = z.w / 2 + 6, dito = z.px - z.sx + z.dx, x0 = Math.max(me, Math.min(vw - me, dito)), oltre = Math.sign(dito - x0) === Math.sign(z.px - z.x) && Math.abs(z.dv) < 14 ? dito - x0 : 0, x = x0 + z.dv, mx = st.scrollWidth - vw;
+    z.out = !!oltre; if (oltre && dt) { const v = Math.sign(oltre) * (70 + Math.min(1, Math.abs(oltre) / 44) * 450), n = Math.max(0, Math.min(mx, z.sl + v * dt / 1000)); if (n !== z.sl) { z.sl = n; st.scrollLeft = n } }
+    z.dv *= Math.exp(-dt / 55); if (Math.abs(z.dv) < .4) z.dv = 0; const a = LS[0], b = LS.at(-1), c = x + z.sl, y = c < a ? a - Math.min(16, (a - c) * .3) : c > b ? b + Math.min(16, (c - b) * .3) : c, u = dt ? (y - z.c) / dt : 0; z.u = z.u * .7 + u * .3; z.c = y; z.su += (1 - z.su) * Math.min(1, dt / 70); accende(vicina(y));
     const k = Math.min(.2, Math.abs(z.u) * .16); ls.x = y - z.w / 2; ls.style.transform = TX(ls.x, ls.y, 1 + .07 * z.su + k, 1 + .07 * z.su - k * .45); z.raf = requestAnimationFrame(passoL);
   }
-  st.addEventListener('pointerdown', e => { if (CA || z || e.button || !e.target.closest('.cvg.on') || mP.va) return; z = { id: e.pointerId, x: e.clientX, y: e.clientY, px: e.clientX } });
+  st.addEventListener('pointerdown', e => { if (CA || e.button || !e.isPrimary || mP.va) return; if (z) { cancelAnimationFrame(z.raf); giu = false } z = { id: e.pointerId, x: e.clientX, y: e.clientY, px: e.clientX } });
   st.addEventListener('pointermove', e => {
-    if (!z || e.pointerId !== z.id) return; if (!z.ok) { const dx = Math.abs(e.clientX - z.x), dy = Math.abs(e.clientY - z.y); if (dx < 5 && dy < 9) return; if (dy > dx) return z = null;
+    if (!z || e.pointerId !== z.id) return; if (!z.ok) { const dx = Math.abs(e.clientX - z.x), dy = Math.abs(e.clientY - z.y); if (dx < 6 && dy < 10) return; if (dy > dx) return z = null;
       const [t] = R.ora(); if (mL.va && ls.va) ls.x = ls.va.x + ls.va.dx * t; mL.via(); R.sta(0); ls.va = null; st.scrollTo({ left: st.scrollLeft, behavior: 'instant' }); const r = st.getBoundingClientRect(); LS = GI.map(k => { const c = CI.get(k); return c.offsetLeft + c.offsetWidth / 2 });
-      Object.assign(z, { ok: true, w: ls.offsetWidth, sx: r.left, sl: st.scrollLeft, j: GI.indexOf(CG), c: ls.x + ls.offsetWidth / 2, u: 0, su: 0 }); z.dx = z.c - z.sl - (e.clientX - z.sx); giu = true; if (GM) molli({ pointerId: GM.id }); try { st.setPointerCapture(e.pointerId) } catch {} z.raf = requestAnimationFrame(passoL) }
+      Object.assign(z, { ok: true, w: ls.offsetWidth, sx: r.left, sl: st.scrollLeft, j: GI.indexOf(CG), c: ls.x + ls.offsetWidth / 2, u: 0, su: 0 }); const q = z.c - z.sl - (z.x - z.sx); z.dx = Math.abs(q) <= z.w / 2 ? q : 0; z.dv = z.c - z.sl - Math.max(z.w / 2 + 6, Math.min(st.clientWidth - z.w / 2 - 6, e.clientX - z.sx + z.dx)); giu = true; if (GM) molli({ pointerId: GM.id }); try { st.setPointerCapture(e.pointerId) } catch {} z.raf = requestAnimationFrame(passoL) }
     z.px = e.clientX;
   });
+  st.addEventListener('touchmove', e => { if (z?.ok && e.cancelable) e.preventDefault() }, { passive: false });
   const lasciaL = ok => e => { if (!z || e.pointerId !== z.id) return; const k = z; z = null; cancelAnimationFrame(k.raf); if (!k.ok) return; giu = false; muto = performance.now() + 90; const j = ok ? vicina(k.c + (k.out ? 0 : Math.max(-60, Math.min(60, k.u * 60)))) : GI.indexOf(CG); if (j !== k.j) { CI.get(GI[k.j]).classList.remove('on'); CI.get(GI[j]).classList.add('on') } scegli(j) };
   st.addEventListener('pointerup', lasciaL(true)); st.addEventListener('pointercancel', lasciaL(false));
   box.addEventListener('click', e => { if (performance.now() < muto) { e.stopPropagation(); e.preventDefault() } }, true);
