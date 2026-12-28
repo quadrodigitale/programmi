@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Programmi Taranto Centro</title>
-<meta name="app" content="960380c68681">
+<meta name="app" content="281b8d127f81">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
@@ -371,8 +371,9 @@ button.cv1.on{background:var(--k);color:#fff;box-shadow:0 5px 14px color-mix(in 
 .cvv:after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.4px;background:linear-gradient(138deg,light-dark(#fff,rgba(255,255,255,.6)) 0,light-dark(#fff,rgba(255,255,255,.4)) 20%,light-dark(rgba(255,255,255,.25),rgba(255,255,255,.08)) 40%,light-dark(rgba(255,255,255,.25),rgba(255,255,255,.08)) 60%,light-dark(#fff,rgba(255,255,255,.34)) 80%,light-dark(#fff,rgba(255,255,255,.5)) 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 .cvg.on{background:var(--tl)}button.cv1.on{color:var(--pc);background:color-mix(in oklab,var(--k) 22%,light-dark(#fff,#1B1B1E))}.cvg.cvse{width:98px;padding-left:0;padding-right:0}
 
-/* le date non scorrono col dito: si muove solo il vetro */
+/* le date e il vetro si muovono da qui, non dal telefono: cosi' non si prendono il dito a vicenda */
 .cvs,.cvs *{touch-action:pan-y}.cvs{overflow-x:hidden}.cvs .cvg.on{cursor:grab}
+.cvv{transition:box-shadow .16s}.cvv.preso{box-shadow:0 0 0 1.200px color-mix(in oklab,var(--k) 62%,light-dark(rgba(40,56,96,.3),rgba(255,255,255,.3))),0 8px 20px light-dark(rgba(24,34,64,.24),rgba(0,0,0,.6))}
 
 /* ---------- account ---------- */
 .qrs{display:flex;align-items:center;justify-content:space-between;margin:-2px 0 13px}.ov0{font-size:calc(14px*var(--z));font-weight:650;letter-spacing:.6px;color:var(--pc);padding-left:5px}
@@ -1753,7 +1754,7 @@ function carte() {
   function riposo() {
     box.classList.remove('mos'); box.classList.toggle('ape', CA); pi.classList.toggle('chiu', !!PC()); impagina(CA); const ho = CA ? alto(cur()) : hc; for (const e of [ma, pi, ...PIE]) e.style.transform = e.style.opacity = ''; fr.style.visibility = CA ? 'visible' : ''; fr.style.opacity = +CA; fr.style.transform = ''; fre.style.transform = `rotate(${CA ? -90 : 90}deg)`; st.style.opacity = +!CA; cl.style.opacity = +CA; bg.style.opacity = +CA; b2.style.transform = `scaleY(${(ho - 63) / 100})`; b3.style.transform = T(0, ho + 3); for (const c of celle) { if (c.e.matches('.cvv')) continue; c.e.style.opacity = c.e.style.transform = '' } celle = []; F = null; if (CA) posaL(cur()); dopo();
   }
-  const comincia = () => { mP.via(); if (mX.va) { mX.via(); fermaX() } pronto(); const [p, u] = via(P); hc = st.offsetHeight; for (const c of celle) if (!c.e.matches('.cvv')) c.e.style.transform = ''; mL.via(); posaL(cur()); partenze(); box.classList.add('mos'); box.classList.remove('ape'); pi.classList.remove('chiu'); fr.style.visibility = 'visible'; return [p, u] };
+  const comincia = () => { fermaS(); mP.via(); if (mX.va) { mX.via(); fermaX() } pronto(); const [p, u] = via(P); hc = st.offsetHeight; for (const c of celle) if (!c.e.matches('.cvv')) c.e.style.transform = ''; mL.via(); posaL(cur()); partenze(); box.classList.add('mos'); box.classList.remove('ape'); pi.classList.remove('chiu'); fr.style.visibility = 'visible'; return [p, u] };
   function apri(si, v, giaQui) {
     let u = v; if (!giaQui) { const z = comincia(); u ??= z[1] } const p = P.x, E = [ma, pi, ...PIE], ora = w.offsetHeight === alto(cur()) && w.offsetHeight !== hc; CA = si; tit.setAttribute('aria-expanded', si); titolo2(); if (FERMO()) { P.sta(+si); impagina(si); return riposo() }
     const [d, y] = cambia(E, () => impagina(si), !si); let D = d; if (ora === si) { impagina(!si); const a = E.map(e => e.offsetTop); impagina(si); D = E.map((e, i) => a[i] - e.offsetTop) }
@@ -1778,10 +1779,11 @@ function carte() {
   /* ---- la lente di vetro ---- */
   const sito = e => ({ x: e.offsetLeft - 5, y: e.offsetTop - 5, w: e.offsetWidth + 10, h: e.offsetHeight + 10 }), mettiL = (l, q) => { l.x = q.x; l.y = q.y; l.style.width = q.w + 'px'; l.style.height = q.h + 'px'; l.style.transform = T(q.x, q.y); l.style.opacity = 1 };
   const posaL = m => { const l = m && $('.cvv', m); if (!l) return; const c = m.querySelector(`button[data-k="${CG}"]`); c ? mettiL(l, sito(c)) : l.style.opacity = 0 };
-  let GEO = null; const prepL = i => { const m = CA && !mP.va && !Z.pieno && cur(), l = m && $('.cvv', m), f = e => e && sito(e), q = k => m ? f(m.querySelector(`button[data-k="${GI[k]}"]`)) : null; return [[ls, k => f(CI.get(GI[k]))], ...(l ? [[l, q]] : [])].map(([l, g]) => ({ l, a: g(i - 1), b: g(i), c: g(i + 1), ox: 0, oy: 0 })).filter(z => z.b) };
+  let sr = 0, EX = 0; const mS = moto(); let GEO = null; const prepL = i => { const m = CA && !mP.va && !Z.pieno && cur(), l = m && $('.cvv', m), f = e => e && sito(e), q = k => m ? f(m.querySelector(`button[data-k="${GI[k]}"]`)) : null; return [[ls, k => f(CI.get(GI[k]))], ...(l ? [[l, q]] : [])].map(([l, g]) => ({ l, a: g(i - 1), b: g(i), c: g(i + 1), ox: 0, oy: 0 })).filter(z => z.b) };
   const lenteA = (z, f) => { const b = f < 0 ? z.a : z.c, q = Math.min(1, Math.abs(f)); if (!b) return [z.b.x, z.b.y, 1]; return [z.b.x + (b.x - z.b.x) * q, z.b.y + (b.y - z.b.y) * q, 1 + .1 * Math.sin(Math.PI * q)] };
   const tiraL = f => { for (const z of GEO) { const [x, y, s] = lenteA(z, f), o = 1 - lim(Math.abs(f) * 3); z.l.x = x + z.ox * o; z.l.y = y + z.oy * o; z.l.style.transform = T(z.l.x, z.l.y, s) } };
   function segna(liscio) {
+    fermaS();
     const [t] = R.ora(), L = [[ls, CI.get(CG)], ...(cur() && !Z.pieno ? [[$('.cvv', cur()), cur().querySelector(`button[data-k="${CG}"]`)]] : [])]; for (const [l] of L) if (l.va && mL.va) { l.x = l.va.x + l.va.dx * t; l.y = l.va.y + l.va.dy * t } mL.via(); R.sta(0);
     for (const [d, e] of CI) if (e.classList.contains('on') !== (d === CG)) { e.classList.toggle('on', d === CG); e.setAttribute('aria-pressed', d === CG) } for (const e of gn.querySelectorAll('button')) if (e.classList.contains('on') !== (e.dataset.k === CG)) e.classList.toggle('on', e.dataset.k === CG);
     const A = [], S = liscio && !FERMO() ? (R.sta(1), R.va(0, 0)) : null; for (const [l, c] of L) { if (l !== ls && (mP.va || F)) { l.va = null; continue } if (!c) { l.style.opacity = 0; continue } const q = sito(c), c0 = +l.style.opacity > 0, dx = (l.x ?? q.x) - q.x, dy = (l.y ?? q.y) - q.y, D = Math.hypot(dx, dy); mettiL(l, q); if (!S) continue; if (!c0) { A.push([l, S.map(t => ({ opacity: lim(1 - t), transform: T(q.x, q.y, 1 + .16 * t) }))]); l.va = null; continue } if (D < 1) { l.va = null; continue } l.va = { x: q.x, y: q.y, dx, dy }; const kx = Math.abs(dx) / D, ky = Math.abs(dy) / D;
@@ -1816,15 +1818,28 @@ function carte() {
     z.dv *= Math.exp(-dt / 55); if (Math.abs(z.dv) < .4) z.dv = 0; const a = LS[0], b = LS.at(-1), c = x + z.sl, y = c < a ? a - Math.min(16, (a - c) * .3) : c > b ? b + Math.min(16, (c - b) * .3) : c, u = dt ? (y - z.c) / dt : 0; z.u = z.u * .7 + u * .3; z.c = y; z.su += (1 - z.su) * Math.min(1, dt / 70); accende(vicina(y));
     const k = Math.min(.2, Math.abs(z.u) * .16); ls.x = y - z.w / 2; ls.style.transform = TX(ls.x, ls.y, 1 + .07 * z.su + k, 1 + .07 * z.su - k * .45); z.raf = requestAnimationFrame(passoL);
   }
-  st.addEventListener('pointerdown', e => { if (CA || e.button || !e.isPrimary || mP.va) return; if (z) { cancelAnimationFrame(z.raf); giu = false } z = { id: e.pointerId, x: e.clientX, y: e.clientY, px: e.clientX } });
+  /* le date: seguono il dito, continuano per inerzia, ai capi fanno molla. Se si tocca mentre corrono si fermano e basta */
+  const capo = () => st.scrollWidth - st.clientWidth, mettiS = x => { const m = capo(), y = Math.max(0, Math.min(m, x)), o = y - x; st.scrollLeft = y; EX = o ? Math.sign(o) * 70 * (1 - 1 / (Math.abs(o) / 130 + 1)) : 0; st.style.transform = EX ? T(EX) : '' };
+  function fermaS() { const c = !!sr; if (sr) { cancelAnimationFrame(sr); sr = 0; giu = false } if (mS.va) mS.via(); if (EX) { EX = 0; st.style.transform = '' } return c }
+  const rimbalza = v => { const a = EX; EX = 0; st.style.transform = ''; if (!FERMO() && (Math.abs(a) > .5 || Math.abs(v) > 40)) mS.parte([[st, molla(a, 0, v, 210, 27, .3).map(x => ({ transform: T(x) }))]]) };
+  function tiraS(e) {
+    if (!z.ok) { const dx = e.clientX - z.x, dy = Math.abs(e.clientY - z.y); if (Math.abs(dx) < 6 && dy < 10) return; if (dy > Math.abs(dx)) return z = null; st.scrollTo({ left: st.scrollLeft, behavior: 'instant' }); Object.assign(z, { ok: true, x: z.x + Math.sign(dx) * 6, s: st.scrollLeft, l: e.clientX, t: e.timeStamp, u: 0 }); giu = true; if (GM) molli({ pointerId: GM.id }); try { st.setPointerCapture(e.pointerId) } catch {} }
+    const dt = e.timeStamp - z.t; if (dt > 0) { z.u = z.u * .35 + (e.clientX - z.l) / dt * .65; z.l = e.clientX; z.t = e.timeStamp } mettiS(z.s - (e.clientX - z.x));
+  }
+  function lasciaS(k, ok, e) {
+    if (!k.ok) { if (k.corre) muto = performance.now() + 90; return } giu = false; muto = performance.now() + 90; let v = !ok || e.timeStamp - k.t > 80 ? 0 : -Math.max(-3.200, Math.min(3.200, k.u)); if (EX) return rimbalza(-v * 300); if (Math.abs(v) < .08 || FERMO()) return;
+    let x = st.scrollLeft, t0 = 0; const m = capo(), giro = t => { if (!st.isConnected) return sr = 0; const dt = Math.min(34, t - (t0 || t)); t0 = t; x += v * dt; v *= Math.pow(.9968, dt); if (x <= 0 || x >= m) { st.scrollLeft = x <= 0 ? 0 : m; sr = 0; giu = false; return rimbalza(-v * 260) } st.scrollLeft = x; if (Math.abs(v) < .02) { sr = 0; giu = false; return } sr = requestAnimationFrame(giro) }; giu = true; sr = requestAnimationFrame(giro);
+  }
+  st.addEventListener('wheel', e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); fermaS(); st.scrollLeft += e.deltaX } }, { passive: false });
+  st.addEventListener('pointerdown', e => { if (CA || e.button || !e.isPrimary || mP.va) return; if (z) { cancelAnimationFrame(z.raf); giu = false } const corre = fermaS(), [t] = R.ora(), lx = (ls.va && mL.va ? ls.va.x + ls.va.dx * t : ls.x) + ls.offsetWidth / 2, qx = e.clientX - st.getBoundingClientRect().left + st.scrollLeft; z = { vetro: !corre && Math.abs(qx - lx) <= ls.offsetWidth / 2 + 3, corre, id: e.pointerId, x: e.clientX, y: e.clientY, px: e.clientX }; if (z.vetro) ls.classList.add('preso') });
   st.addEventListener('pointermove', e => {
-    if (!z || e.pointerId !== z.id) return; if (!z.ok) { const dx = Math.abs(e.clientX - z.x), dy = Math.abs(e.clientY - z.y); if (dx < 6 && dy < 10) return; if (dy > dx) return z = null;
+    if (!z || e.pointerId !== z.id) return; if (!z.vetro) return tiraS(e); if (!z.ok) { const dx = Math.abs(e.clientX - z.x), dy = Math.abs(e.clientY - z.y); if (dx < 6 && dy < 10) return; if (dy > dx) { ls.classList.remove('preso'); return z = null }
       const [t] = R.ora(); if (mL.va && ls.va) ls.x = ls.va.x + ls.va.dx * t; mL.via(); R.sta(0); ls.va = null; st.scrollTo({ left: st.scrollLeft, behavior: 'instant' }); const r = st.getBoundingClientRect(); LS = GI.map(k => { const c = CI.get(k); return c.offsetLeft + c.offsetWidth / 2 });
       Object.assign(z, { ok: true, w: ls.offsetWidth, sx: r.left, sl: st.scrollLeft, j: GI.indexOf(CG), c: ls.x + ls.offsetWidth / 2, u: 0, su: 0 }); const q = z.c - z.sl - (z.x - z.sx); z.dx = Math.abs(q) <= z.w / 2 ? q : 0; z.dv = z.c - z.sl - Math.max(z.w / 2 + 6, Math.min(st.clientWidth - z.w / 2 - 6, e.clientX - z.sx + z.dx)); giu = true; if (GM) molli({ pointerId: GM.id }); try { st.setPointerCapture(e.pointerId) } catch {} z.raf = requestAnimationFrame(passoL) }
     z.px = e.clientX;
   });
   st.addEventListener('touchmove', e => { if (z?.ok && e.cancelable) e.preventDefault() }, { passive: false });
-  const lasciaL = ok => e => { if (!z || e.pointerId !== z.id) return; const k = z; z = null; cancelAnimationFrame(k.raf); if (!k.ok) return; giu = false; muto = performance.now() + 90; const j = ok ? vicina(k.c + (k.out ? 0 : Math.max(-60, Math.min(60, k.u * 60)))) : GI.indexOf(CG); if (j !== k.j) { CI.get(GI[k.j]).classList.remove('on'); CI.get(GI[j]).classList.add('on') } scegli(j) };
+  const lasciaL = ok => e => { if (!z || e.pointerId !== z.id) return; const k = z; z = null; ls.classList.remove('preso'); if (!k.vetro) return lasciaS(k, ok, e); cancelAnimationFrame(k.raf); if (!k.ok) return; giu = false; muto = performance.now() + 90; const j = ok ? vicina(k.c + (k.out ? 0 : Math.max(-60, Math.min(60, k.u * 60)))) : GI.indexOf(CG); if (j !== k.j) { CI.get(GI[k.j]).classList.remove('on'); CI.get(GI[j]).classList.add('on') } scegli(j) };
   st.addEventListener('pointerup', lasciaL(true)); st.addEventListener('pointercancel', lasciaL(false));
   box.addEventListener('click', e => { if (performance.now() < muto) { e.stopPropagation(); e.preventDefault() } }, true);
   return {
