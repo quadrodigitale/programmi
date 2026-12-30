@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Programmi Taranto Centro</title>
-<meta name="app" content="e3877d004267">
+<meta name="app" content="b3b424e01574">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
@@ -303,21 +303,26 @@ body:has(.alto):before{opacity:0!important}.alto:before{content:"";position:abso
 .ant8{display:none}
 /* ===== iPad e schermi larghi ===== */
 @media(min-width:600px){
-main{max-width:1060px;padding-left:22px;padding-right:22px}.mz,.rv,.stk{margin-left:0;margin-right:0}.stk{margin-left:-16px;margin-right:-16px}#cap{max-width:none;left:22px;right:22px}.ba{flex-basis:480px}.fo{max-width:600px}.wg{gap:14px}.de8 details>div{columns:3}
-:root{--mzm:800px;--ruC:max(372px,calc(100dvh - 440px));--ruA:calc(100dvh - 338px);--ruT:max(330px,calc(100dvh - 640px))}
+main{max-width:1060px;padding-left:22px;padding-right:22px}.mz,.rv,.stk{margin-left:0;margin-right:0}.stk{margin-left:-16px;margin-right:-16px}#cap{max-width:none;left:22px;right:22px}
+/* la barra ha la misura delle app per iPad (--pt = un punto vero dello schermo, anche con la pagina ingrandita): bassa, con l'icona accanto alla scritta */
+nav{gap:calc(9*var(--pt,1px));bottom:calc(14*var(--pt,1px) + env(safe-area-inset-bottom)*.6)}.ba{flex:0 0 auto;height:calc(50*var(--pt,1px))}.ba .vo,.ba .cp2{height:100%;padding:calc(4*var(--pt,1px))}
+.ba .vo>*,.ba .cp2>*{flex:1 1 auto;flex-direction:row;min-width:calc(84*var(--pt,1px));padding:0 calc(15*var(--pt,1px));gap:calc(7*var(--pt,1px));font-size:calc(14*var(--pt,1px));font-weight:600;letter-spacing:-.1px}.ba svg{width:calc(20*var(--pt,1px));height:calc(20*var(--pt,1px));flex:none}#ce{width:calc(50*var(--pt,1px));min-width:0;height:calc(50*var(--pt,1px))}#ce svg{width:calc(21*var(--pt,1px));height:calc(21*var(--pt,1px))}
+.ba.giu{transform:scale(1.02)}.ba em{position:static;margin-left:calc(-2*var(--pt,1px));min-width:calc(18*var(--pt,1px));height:calc(18*var(--pt,1px));font-size:calc(11*var(--pt,1px))}#br{bottom:calc(76*var(--pt,1px) + env(safe-area-inset-bottom))}main{padding-bottom:calc(92px + env(safe-area-inset-bottom))}body:has(#br:not([hidden])) main{padding-bottom:calc(170px + env(safe-area-inset-bottom))}.mz{height:clamp(420px,calc(100dvh - 240px - env(safe-area-inset-bottom) - env(safe-area-inset-top)),var(--mzm,536px))}
+.fo{max-width:600px}.wg{gap:14px}.de8 details>div{columns:3}
+:root{--mzm:800px;--ruC:max(372px,calc(100dvh - 416px));--ruA:calc(100dvh - 312px);--ruT:max(330px,calc(100dvh - 640px))}
 /* oggi: griglia di widget a quattro colonne, il calendario e' un quadrato grande */
 .wh8{grid-template-columns:repeat(4,1fr);grid-auto-flow:dense;grid-auto-rows:minmax(168px,auto)}.wh8>.la,.wh8>.wc,.wh8>:nth-last-child(-n+2),.wh8>.w:nth-child(2),.wh8>.w:nth-child(3){grid-column:span 2}.wh8>.wc{grid-row:span 2;grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:14px;padding:18px 20px}.wh8 .w.qu{min-height:0}
-.wc #sin{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:center}.wc .gg{grid-column:1/-1;font-size:14px}.wc .num{font-size:62px;margin:3px 0 0 -3px}.wc .ev{font-size:15px;padding-left:11px;align-self:center}.wc .c7{height:100%;grid-template-rows:20px;grid-auto-rows:1fr;row-gap:4px;font-size:16px}.wc .c7 u{font-size:12px;height:auto}.wc .c7 .yc{height:auto;min-height:27px;margin:0 3px;border-radius:10px}.wh8 .gt{font-size:calc(23px*var(--z))}.wh8 .gt.tm8{font-size:calc(21px*var(--z))}
+.wc #sin{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:center}.wc .gg{grid-column:1/-1;font-size:14px}.wc .num{font-size:62px;margin:3px 0 0 -3px}.wc .ev{font-size:15px;padding-left:11px;align-self:center}.wc .c7{height:100%;grid-template-rows:20px;grid-auto-rows:1fr;row-gap:4px;font-size:16px}.wc .c7 u{font-size:12px;height:auto}.wc .c7 .yc{height:auto;min-height:27px;margin:0 3px;border-radius:10px}.wh8 .gt{font-size:calc(23px*var(--z))}.wh8 .gt.tm8{font-size:calc(21px*var(--z))}.wh8 .w.qu:nth-child(n+5) .gt{font-size:calc(19px*var(--z))}
 .ygi{aspect-ratio:47/42}.ygi b{font-size:19px}.ygi .ms{top:16%;scale:1.35}.ce5{max-width:430px}
 .crn7{max-width:none}.w.pz8{min-height:104px}.pz8 b{font-size:calc(21px*var(--z))!important}
-.tas{height:max(720px,calc(100dvh - 190px - env(safe-area-inset-top)));max-width:600px;margin:0 auto}.tas>.fgl{width:56%;left:22%;top:36px}.tsk{top:auto;bottom:0;height:432px;padding:24px 24px!important}.tsk .mat{height:78px;font-size:13px}.tsk .matt{gap:12px;margin:16px 0}
+.tas{height:max(720px,calc(100dvh - 166px - env(safe-area-inset-top)));max-width:600px;margin:0 auto}.tas>.fgl{width:56%;left:22%;top:36px}.tsk{top:auto;bottom:0;height:432px;padding:24px 24px!important}.tsk .mat{height:78px;font-size:13px}.tsk .matt{gap:12px;margin:16px 0}
 .cvw{display:block}
 }
 @media(min-width:600px) and (max-width:899px){body[data-p=crea] .w.qu{min-height:max(172px,calc((100dvh - 400px)/3))}}
 /* in orizzontale: due parti affiancate */
 @media(min-width:900px){
-.wh8{grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(max(140px,calc((100dvh - 214px - env(safe-area-inset-top))/3)),auto)}.wh8 .w{padding:13px 14px}.wh8 .cr8 b{font-size:calc(14px*var(--z))}.wh8 .cr8 b:first-child{font-size:calc(12px*var(--z));white-space:nowrap}.wh8 .cr8{padding-top:6px}.wh8 .cr8+.cr8{margin-top:6px}.wh8 .w:not(.la).qu .gt{margin-top:12px}.wh8 .w.qu:nth-child(n+5) .gt{font-size:calc(18px*var(--z))}.wh8 .au8{gap:5px 12px;margin-top:6px}.wh8 .au8 b{font-size:calc(13.5px*var(--z))}.wc .num{font-size:54px}.wh8>.wc{gap:8px;padding:15px 18px}.wh8>:nth-last-child(-n+2){grid-column:span 1}
-:root{--ruC:calc(100dvh - 268px);--ruA:calc(100dvh - 300px);--ruT:max(300px,calc(100dvh - 330px))}
+.wh8{grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(max(140px,calc((100dvh - 190px - env(safe-area-inset-top))/3)),auto)}.wh8 .w{padding:13px 14px}.wh8 .cr8 b{font-size:calc(14px*var(--z))}.wh8 .cr8 b:first-child{font-size:calc(12px*var(--z));white-space:nowrap}.wh8 .cr8{padding-top:6px}.wh8 .cr8+.cr8{margin-top:6px}.wh8 .w:not(.la).qu .gt{margin-top:12px}.wh8 .w.qu:nth-child(n+5) .gt{font-size:calc(18px*var(--z))}.wh8 .au8{gap:5px 12px;margin-top:6px}.wh8 .au8 b{font-size:calc(13.5px*var(--z))}.wc .num{font-size:54px}.wh8>.wc{gap:8px;padding:15px 18px}.wh8>:nth-last-child(-n+2){grid-column:span 1}
+:root{--ruC:calc(100dvh - 244px);--ruA:calc(100dvh - 276px);--ruT:max(300px,calc(100dvh - 306px))}
 .pr9{display:grid;grid-template-columns:minmax(0,45fr) minmax(0,55fr);gap:26px;align-items:start}.ant8{display:block;position:relative;height:calc(100dvh - 78px - env(safe-area-inset-top));margin:-6px -14px 0;padding:6px 14px 120px;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain;-webkit-mask-image:linear-gradient(transparent,#000 8px,#000 calc(100% - 130px),transparent calc(100% - 40px));mask-image:linear-gradient(transparent,#000 8px,#000 calc(100% - 130px),transparent calc(100% - 40px))}.ant8::-webkit-scrollbar{display:none}
 .car [data-c=infra]>.te5{display:flex;align-items:center;gap:44px;padding-bottom:17px}.car [data-c=infra]>.te5>.rg5{flex:1}.car [data-c=infra]>.te5>.fd2{margin:0;gap:36px}.car .r3{padding:6px 0}.car .co5{columns:2;column-gap:40px;column-rule:1px solid var(--filo)}.co5>*{break-inside:avoid}.co5>.sz{break-after:avoid}[data-c=pulizie]>.co5{columns:1!important}
 body[data-p=calendario] main{display:grid;grid-template-columns:minmax(0,56fr) minmax(0,44fr);column-gap:26px;align-items:start}body[data-p=calendario] main>:is(.te,.sg){grid-column:1/-1}
@@ -2355,7 +2360,7 @@ const nor8 = h => { let [v, a] = div8(h); if (!V[v]) return 'home'; if (v === 'm
 const strada8 = h => { if (h === QUI) return; QUI = h; if (VIE.length) VIE.at(-1).h = h; history.replaceState(null, '', '#' + h) };
 function barraBassa() {
   const n = OPS.length ? `<em>${OPS.length}</em>` : '', fi = PUO + '|' + OPS.length, L = [['casaP', 'Oggi', 'home'], ['griP', 'Programmi', 'programmi'], ['pdfP', 'PDF', 'pdf'], ...(PUO ? [['modP', 'Modifica', 'modifica']] : []), ['ioP', 'Tu', 'nome']], i = Math.max(0, L.findIndex(x => x[2] === SCH8[TAB8]));
-  if (fi !== FIR8) { FIR8 = fi; N.innerHTML = `<div class="ba">${cop(L.map(([k, t, h], j) => `<button data-g="${j}">${ic(k, 24)}${t}${h === 'modifica' ? n : ''}</button>`).join(''))}</div><button class="vt" id="ce" data-v="cerca" aria-label="Cerca">${ic('cerca', 25, 2.2)}</button>`; BA8 = goccia($('.ba', N), { i, cresce: [22, 18], minimo: 1.2, lente: .17, bordo: 16, scelta: k => { const h = L[k][2]; if (QUI === h) scrollTo({ top: 0, behavior: 'smooth' }); vai(h) } }); BA8.L = L }
+  if (fi !== FIR8) { FIR8 = fi; N.innerHTML = `<div class="ba">${cop(L.map(([k, t, h], j) => `<button data-g="${j}">${ic(k, 24)}${t}${h === 'modifica' ? n : ''}</button>`).join(''))}</div><button class="vt" id="ce" data-v="cerca" aria-label="Cerca">${ic('cerca', 25, 2.2)}</button>`; const tab = innerWidth >= 600, s8 = window.SCALA8 || 1; BA8 = goccia($('.ba', N), { i, cresce: tab ? [16 / s8, 12 / s8] : [22, 18], minimo: 1.2, lente: tab ? .13 : .17, bordo: tab ? 12 / s8 : 16, scelta: k => { const h = L[k][2]; if (QUI === h) scrollTo({ top: 0, behavior: 'smooth' }); vai(h) } }); BA8.L = L }
   else if (BA8.i !== i) BA8.muovi(i); $('#ce').classList.toggle('on', div8(QUI)[0] === 'cerca'); N.querySelectorAll('.ba .vo button').forEach((b, j) => j === i ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
 }
 /* disegna la pagina di QUI. t = quanto aspettano i vetri prima di accendersi */
@@ -2424,7 +2429,7 @@ const hot = window.claude?.hot; hot?.snapshot?.(() => ({ hash: location.hash, ch
 /* iPad e tablet: tutta l'app cresce in proporzione. In verticale la pagina e' larga 656 punti, in orizzontale 980, e lo schermo la ingrandisce fino a riempirsi */
 (() => {
   const m = document.querySelector('meta[name=viewport]'), vv = window.visualViewport; if (!m || !vv || matchMedia('(hover:hover) and (pointer:fine)').matches && !navigator.maxTouchPoints) return; const base = 'width=device-width,initial-scale=1,viewport-fit=cover'; let v0 = base, t = 0;
-  const fai = () => { const L = Math.round(vv.width * vv.scale), oriz = matchMedia('(orientation:landscape)').matches, k = L < 700 ? 1 : Math.max(1, Math.min(1.75, L / (oriz ? 980 : 656))), v = k < 1.04 ? base : `width=${Math.round(L / k)},viewport-fit=cover`; window.SCALA8 = k < 1.04 ? 1 : k; if (v !== v0) { v0 = v; m.content = v } };
+  const fai = () => { const L = Math.round(vv.width * vv.scale), oriz = matchMedia('(orientation:landscape)').matches, k = L < 700 ? 1 : Math.max(1, Math.min(1.75, L / (oriz ? 980 : 656))), v = k < 1.04 ? base : `width=${Math.round(L / k)},viewport-fit=cover`; window.SCALA8 = k < 1.04 ? 1 : k; document.documentElement.style.setProperty('--pt', (1 / window.SCALA8).toFixed(4) + 'px'); if (v !== v0) { v0 = v; m.content = v } };
   fai(); for (const e of ['resize', 'orientationchange']) addEventListener(e, () => { clearTimeout(t); t = setTimeout(fai, 60) });
 })();
 (() => {
